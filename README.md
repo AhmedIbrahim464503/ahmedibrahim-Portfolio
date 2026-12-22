@@ -1,43 +1,47 @@
-# My Portfolio
+# Ahmed Ibrahim — AI Systems & LLMOps Monograph Portfolio
 
-This is my personal portfolio website built with React, TypeScript, and Tailwind CSS.
+Personal engineering portfolio for **Ahmed Ibrahim** (*Junior AI Engineer @ DataQuartz • NUST SEECS '27*), featuring a 60fps cinema-graded motion-graphics engine, an interactive **vLLM & 1.58-Bit Ternary Quantization Oscilloscope**, a 5-pillar **LLM Models / Inference Engines / Agent Harnesses** matrix, interactive **System Architecture Blueprints**, a **`⌘K` Recruiter Command Palette**, and an **Auto-Synced Live Resume System**.
 
-## Project Info
+**Live Production URL**: https://ahmedibrahim-portfolio.vercel.app/
 
-**URL**: https://ahmedibrahim-portfolio.vercel.app/
+---
 
-## How to Run Locally
+## Effortless Resume Updating (3 Ways)
 
-### Prerequisites
-- Node.js & npm installed
+1. **Drop Straight Into the Root Folder (Automatic Sync)**
+   Simply place or overwrite `Ahmed_Ibrahim_Resume.pdf` in the root of this repository (`d:\projects\ahmedibrahim-Portfolio\Ahmed_Ibrahim_Resume.pdf`).
+   Our Vite `sync-root-resume` plugin automatically copies it into `public/Ahmed_Ibrahim_Resume.pdf` whenever you run `npm run dev` or `npm run build`.
 
-### Steps
-
-1. **Clone the repository**
-   ```bash
-   git clone <YOUR_GIT_URL>
-   cd <YOUR_PROJECT_NAME>
+2. **One-Command PC Sync Script**
+   From anywhere on Windows PowerShell:
+   ```powershell
+   .\scripts\sync-resume.ps1 "C:\path\to\your\updated_resume.pdf"
    ```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+3. **Zero-Push Live Google Drive Sync on Vercel (Optional)**
+   - Keep a single `Ahmed_Ibrahim_Resume.pdf` in Google Drive (shared as *"Anyone with the link → Viewer"*).
+   - Set `VITE_GDRIVE_RESUME_ID=<your_google_drive_file_id>` (and/or `GDRIVE_RESUME_FILE_ID`) in your Vercel Environment Variables.
+   - Whenever you overwrite the PDF via **Google Drive for Desktop** on your PC or *"Manage versions → Upload new version"* in Drive, `/api/resume` immediately streams the updated PDF to every visitor worldwide with **zero git commits and zero redeploys**.
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+---
 
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
+## Local Development
 
-## Technologies Used
+```bash
+# Install dependencies
+npm install
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+# Start development server (http://localhost:8080)
+npm run dev
+
+# Typecheck, lint & production build
+npm run lint
+npm run build
+```
+
+## Architecture & Tech Stack
+
+- **Core**: React 18, TypeScript 5.8, Vite 5 (SWC)
+- **Design & Motion**: Tailwind CSS, Framer Motion 12, Custom 60fps HTML5 Canvas Motion & Oscilloscope Engine, 35mm SVG Film-Grain Color Grading
+- **Typography**: `Instrument Serif`, `Syne`, `Plus Jakarta Sans`, `JetBrains Mono`
+- **Serverless**: Vercel Functions (`api/resume.js`) + Web3Forms Encrypted Dispatch
