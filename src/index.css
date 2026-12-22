@@ -4,40 +4,39 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
+    --background: 240 11% 4%;
+    --foreground: 38 33% 93%;
 
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 98%;
+    --card: 240 10% 7%;
+    --card-foreground: 38 33% 93%;
 
-    --popover: 222 47% 6%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 240 10% 7%;
+    --popover-foreground: 38 33% 93%;
 
-    --primary: 188 86% 53%;
-    --primary-foreground: 222 47% 4%;
+    --primary: 13 100% 55%;
+    --primary-foreground: 240 11% 4%;
 
-    --secondary: 222 30% 12%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 240 9% 11%;
+    --secondary-foreground: 38 33% 93%;
 
-    --muted: 222 30% 12%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 240 8% 12%;
+    --muted-foreground: 33 11% 66%;
 
-    --accent: 263 70% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 70 94% 60%;
+    --accent-foreground: 240 11% 4%;
 
-    --destructive: 0 62% 40%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 38 33% 93%;
 
-    --border: 222 30% 16%;
-    --input: 222 30% 16%;
-    --ring: 188 86% 53%;
+    --border: 35 10% 17%;
+    --input: 35 10% 17%;
+    --ring: 13 100% 55%;
 
-    --radius: 1rem;
-    --glow: 188 86% 53%;
+    --radius: 0.875rem;
   }
 
   * {
-    @apply border-border selection:bg-primary/20 selection:text-primary;
+    @apply border-border;
   }
 
   html {
@@ -46,175 +45,136 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-cyan-200 overflow-x-hidden;
-    background-image: 
-      radial-gradient(at 10% 10%, rgba(6, 182, 212, 0.07) 0px, transparent 50%),
-      radial-gradient(at 90% 20%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
-      radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
-    background-attachment: fixed;
+    @apply bg-[#08080A] text-[#F4F0E8] font-sans antialiased overflow-x-hidden;
+    selection-background-color: rgba(255, 77, 28, 0.28);
   }
 
-  /* Custom Futuristic Scrollbar */
+  ::selection {
+    background: rgba(255, 77, 28, 0.28);
+    color: #F4F0E8;
+  }
+
+  /* Precision Warm-Carbon & Signal-Vermilion Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(3, 7, 18, 0.8);
+    background: #08080A;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    border: 2px solid rgba(3, 7, 18, 0.8);
+    background: rgba(244, 240, 232, 0.16);
+    border-radius: 9999px;
+    border: 2px solid #08080A;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(6, 182, 212, 0.4);
+    background: #FF4D1C;
   }
 }
 
 @layer components {
-  /* Dynamic Typography */
-  .gradient-text {
-    @apply bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent;
-    background-size: 200% auto;
-    animation: gradient-shift 4s ease infinite;
+  /* 35mm Film Grain & Cinema Color-Grading Overlays */
+  .film-grain-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    opacity: 0.042;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .gradient-text-subtle {
-    @apply bg-gradient-to-r from-slate-200 via-cyan-200 to-slate-400 bg-clip-text text-transparent;
+  .cinema-vignette-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255, 90, 32, 0.085) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(4, 4, 6, 0.52) 100%);
   }
 
-  /* Glassmorphism System */
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+  /* Lando Norris Motorsport / Hardware Chamfered Frames */
+  .chamfer-frame {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 28px) 0,
+      100% 28px,
+      100% 100%,
+      28px 100%,
+      0 calc(100% - 28px)
+    );
   }
 
-  .glass-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  .chamfer-sm {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+  }
+
+  /* Color-Graded Carbon Hardware Panels */
+  .carbon-panel {
+    background: linear-gradient(155deg, rgba(22, 21, 26, 0.86) 0%, rgba(12, 12, 16, 0.92) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244, 240, 232, 0.11);
+    box-shadow:
+      0 24px 60px -20px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 0 rgba(244, 240, 232, 0.09);
+  }
+
+  .carbon-panel-amber {
+    background: linear-gradient(155deg, rgba(30, 24, 20, 0.9) 0%, rgba(12, 12, 15, 0.94) 100%);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 
-      0 10px 30px -10px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 77, 28, 0.34);
+    box-shadow:
+      0 28px 70px -22px rgba(255, 77, 28, 0.2),
+      inset 0 1px 0 0 rgba(245, 158, 11, 0.22);
   }
 
-  .glass-card:hover {
-    border-color: rgba(6, 182, 212, 0.3);
-    box-shadow: 
-      0 20px 40px -15px rgba(6, 182, 212, 0.15),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  /* Warm Archival Topographic Stone Chapter */
+  .stone-surface {
+    background-color: rgba(242, 237, 228, 0.95);
+    color: #121110;
+    background-image:
+      repeating-radial-gradient(
+        circle at 88% 14%,
+        transparent 0,
+        transparent 46px,
+        rgba(18, 17, 16, 0.032) 47px,
+        transparent 48px
+      ),
+      repeating-radial-gradient(
+        circle at 10% 82%,
+        transparent 0,
+        transparent 56px,
+        rgba(194, 65, 12, 0.028) 57px,
+        transparent 58px
+      );
   }
 
-  .glass-panel {
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  .stone-surface-deep {
+    background-color: rgba(233, 226, 213, 0.96);
+    color: #121110;
   }
 
-  .glass-pill {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-
-  /* Glow Effects */
-  .glow-box {
-    box-shadow: 
-      0 0 40px -10px rgba(6, 182, 212, 0.3),
-      0 0 80px -20px rgba(139, 92, 246, 0.2);
-  }
-
-  .hover-glow {
-    @apply transition-all duration-300;
-  }
-
-  .hover-glow:hover {
-    box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.4);
-  }
-
-  /* Grid & Cyber Backgrounds */
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  /* Drafting Registration Marks */
+  .crosshair-mark {
+    @apply font-mono text-xs select-none pointer-events-none text-[#FF4D1C]/70;
   }
 }
 
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-playhead-fast,
+  .animate-playhead-slow {
+    animation: none !important;
   }
-
-  .animate-float-delayed {
-    animation: float 7s ease-in-out 1.5s infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-
-  .animate-shimmer {
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
-    background-size: 200% 100%;
-    animation: shimmer 3s infinite;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.03);
-  }
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 25s linear infinite;
 }
