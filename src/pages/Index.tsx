@@ -1,36 +1,118 @@
-import { useEffect } from "react";
-import Navbar from "@/components/Navbar";
-import ParticleBackground from "@/components/ParticleBackground";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import ServicesSection from "@/components/ServicesSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import { useEffect, useState } from "react";
+import CinemaMotionCanvas from "@/components/CinemaMotionCanvas";
+import PerimeterHUD from "@/components/PerimeterHUD";
+import HeroMonograph from "@/components/HeroMonograph";
+import InferenceWorkbench from "@/components/InferenceWorkbench";
+import LLMArchitectureMatrix from "@/components/LLMArchitectureMatrix";
+import FlagshipSystemsIndex from "@/components/FlagshipSystemsIndex";
+import CareerMonograph from "@/components/CareerMonograph";
+import CommandPortalFooter from "@/components/CommandPortalFooter";
+import CommandPaletteModal from "@/components/CommandPaletteModal";
+import ResumeDrawer from "@/components/ResumeDrawer";
+import type { PolarityMode } from "@/data/portfolioData";
+
+const POLARITY_STORAGE_KEY = "ahmed-monograph-polarity";
 
 const Index = () => {
+  const [polarity, setPolarity] = useState<PolarityMode>(() => {
+    if (typeof window !== "undefined") {
+      const saved = window.localStorage.getItem(POLARITY_STORAGE_KEY);
+      if (saved === "hybrid" || saved === "dark" || saved === "light") {
+        return saved;
+      }
+    }
+    return "hybrid";
+  });
+
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [prefilledSubject, setPrefilledSubject] = useState("");
+
   useEffect(() => {
     document.documentElement.classList.add("dark");
   }, []);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(POLARITY_STORAGE_KEY, polarity);
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [polarity]);
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, []);
+
+  const handlePrefillInquiry = (subject: string) => {
+    setPrefilledSubject(subject);
+    const formEl =
+      document.getElementById("dispatch-form") ||
+      document.getElementById("dispatch");
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative selection:bg-cyan-500/30 selection:text-cyan-200 font-sans">
-      {/* 3D Rotating Geometric Universe - Fixed across entire website */}
-      <ParticleBackground />
-      
-      <Navbar />
+    <div
+      className={`min-h-screen relative overflow-x-hidden transition-colors duration-500 ${
+        polarity === "light"
+          ? "bg-[#F2EDE4] text-[#121110]"
+          : "bg-[#08080A] text-[#F4F0E8]"
+      }`}
+    >
+      {/* 60fps Cinema Motion Graphics + 35mm Film-Grain Color-Grading Pass */}
+      <CinemaMotionCanvas polarity={polarity} />
+
+      {/* Top Perimeter HUD + Vernier Tick-Ruler Minimap */}
+      <PerimeterHUD
+        polarity={polarity}
+        onChangePolarity={setPolarity}
+        onOpenCommand={() => setCommandOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
+
+      {/* Six Monograph Chapters */}
       <main className="relative z-10">
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ServicesSection />
-        <ContactSection />
+        <HeroMonograph
+          polarity={polarity}
+          onOpenResume={() => setResumeOpen(true)}
+        />
+        <InferenceWorkbench polarity={polarity} />
+        <LLMArchitectureMatrix polarity={polarity} />
+        <FlagshipSystemsIndex
+          polarity={polarity}
+          onRequestWalkthrough={handlePrefillInquiry}
+        />
+        <CareerMonograph
+          polarity={polarity}
+          onSelectOffering={handlePrefillInquiry}
+        />
       </main>
-      <Footer />
+
+      <CommandPortalFooter
+        polarity={polarity}
+        prefilledSubject={prefilledSubject}
+        onOpenResume={() => setResumeOpen(true)}
+      />
+
+      {/* Global Overlays: ⌘K Spotlight & Live Auto-Synced Resume Viewer */}
+      <CommandPaletteModal
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onOpenResume={() => setResumeOpen(true)}
+        onChangePolarity={setPolarity}
+        onRequestWalkthrough={handlePrefillInquiry}
+      />
+      <ResumeDrawer open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 };
